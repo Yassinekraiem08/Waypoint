@@ -462,7 +462,10 @@ function Studio({ entry, switchCity, dark, toggleTheme, initialDialog }) {
       <div className="toolbar">
         <button className="panel city" onClick={() => show('city')}>
           <MapPinned size={18} />
-          <span>{cityName}</span>
+          <span>
+            {cityName}
+            {data.approximate && <small>Approximate roads</small>}
+          </span>
           <ChevronDown size={15} />
         </button>
         <button
@@ -522,6 +525,12 @@ function Studio({ entry, switchCity, dark, toggleTheme, initialDialog }) {
         </header>
         {!short && (
           <div className="contents">
+            {data.approximate && (
+              <p className="footnote">
+                Street data unavailable. Showing a simplified map using shared tile vertices. Some
+                intersections may be missing or misconnected.
+              </p>
+            )}
             <div className="segments">
               <button aria-pressed={!many} onClick={() => many && pickAlg([algos[0]])}>
                 <Route size={16} />
@@ -732,7 +741,7 @@ function Studio({ entry, switchCity, dark, toggleTheme, initialDialog }) {
         )}
       </div>
       <div className="credit">
-        {city !== 'live' && (
+        {(city !== 'live' || data.approximate) && (
           <>
             <a target="_blank" rel="noreferrer" href="https://openfreemap.org/">
               OpenFreeMap
@@ -781,7 +790,7 @@ function App() {
       fail('')
       try {
         const [raw, map] = custom
-          ? [custom.data, null]
+          ? [custom.data, custom.data.background || null]
           : await Promise.all(
               ['data', 'maps'].map((k) => readData('/' + k + '/' + city + '.json.gz', ac.signal)),
             )
@@ -801,7 +810,10 @@ function App() {
               dist = r
             }
           })
-          initial = [a, { id: far, name: data.namesByNode.get(far) || 'Map point' }]
+          initial = [
+            { ...a, name: data.namesByNode.get(a.id) || custom.place.name.split(',')[0] || 'Point A' },
+            { id: far, name: data.namesByNode.get(far) || 'Point B' },
+          ]
         }
         put({
           data,

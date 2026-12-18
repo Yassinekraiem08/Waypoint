@@ -19,7 +19,7 @@ How much of New York do you need to search to find a route across the East River
 
 </details>
 
-Drag either marker, tap twice to pick a new route, or search for a street. **Compare** runs up to four algorithms together. The six included maps cover parts of New York, London, Paris, Tokyo, San Francisco and Tunis. Their street networks and backgrounds load directly from the app. For places outside the six maps, the [optional lookup service](api/map.js) uses [Photon](https://photon.komoot.io/) and [Overpass](https://overpass-api.de/). The live view draws the returned street network and depends on those services being available.
+Drag either marker, tap twice to pick a new route, or search for a street. **Compare** runs up to four algorithms together. The six included maps cover parts of New York, London, Paris, Tokyo, San Francisco and Tunis. Their street networks and backgrounds load directly from the app. For places outside the six maps, the [optional lookup service](api/map.js) uses [Photon](https://photon.komoot.io/) and [Overpass](https://overpass.private.coffee/). If the road query fails, Waypoint can infer an **approximate** graph from OpenFreeMap tiles. Shared tile coordinates can miss junctions or connect unrelated roads. These approximations never enter the benchmark.
 
 ## When is it worth keeping a previous search?
 

@@ -2,7 +2,7 @@
 // occasional, user-initiated lookups only. Point high-volume deployments at
 // dedicated instances. https://github.com/komoot/photon#demo-server
 const geocoder = 'https://photon.komoot.io/api/'
-const overpass = 'https://overpass-api.de/api/interpreter'
+const overpass = 'https://overpass.private.coffee/api/interpreter'
 const places = new Map()
 const areas = new Map()
 let nextSearch = 0
@@ -90,7 +90,7 @@ const highway =
   '^(motorway|trunk|primary|secondary|tertiary)(_link)?$|^(unclassified|residential|living_street|road)$'
 const allowed = new RegExp(highway)
 
-function streetGraph(ways, bbox) {
+export function streetGraph(ways, bbox) {
   const [west, south, east, north] = bbox
   const points = new Map()
   const links = new Map()
@@ -184,7 +184,7 @@ export async function loadArea(center, signal) {
     way["highway"~"${highway}"]["area"!="yes"]["access"!~"^(private|no)$"]
        (${south},${west},${north},${east});
     out geom;`
-  const data = await request(overpass, signal, 22000, new URLSearchParams({ data: query }))
+  const data = await request(overpass, signal, 6000, new URLSearchParams({ data: query }))
   if (data?.remark || !Array.isArray(data?.elements)) {
     throw new Error('The road network is unavailable. Try another place or a preset.')
   }

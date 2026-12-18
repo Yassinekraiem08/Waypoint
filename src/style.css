@@ -1559,3 +1559,10 @@ td:first-child {
   font-size: 13px;
   margin-top: 16px;
 }
+
+.city small {
+  display: block;
+  text-align: left;
+  color: var(--muted);
+  font-size: 10px;
+}

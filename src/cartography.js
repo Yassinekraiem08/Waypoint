@@ -48,7 +48,7 @@ export function projectCity(data, map) {
     layers,
     streets,
     labels,
-    live: !map,
+    live: !map || data.approximate,
     limits: [...project([bounds[0], bounds[3]]), ...project([bounds[2], bounds[1]])],
   }
 }

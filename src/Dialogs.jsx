@@ -138,7 +138,8 @@ export function CityDialog({ current, close, change }) {
       )}
       <p className="footnote">
         The six city examples load locally. Pressing Search sends your query to Photon. Choosing a live
-        result requests streets in a 4 km square from Overpass. Availability varies.
+        result requests nearby streets from Overpass. If unavailable, OpenFreeMap tiles supply an
+        approximate network.
       </p>
     </Dialog>
   )

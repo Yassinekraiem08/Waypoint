@@ -1,5 +1,6 @@
 // Only two fixed operations are exposed. A caller can't supply an upstream
 // hostname, a query language expression or the size of a street extract.
+import { fallbackGraph } from '../src/tileGraph.js'
 import { findArea, loadArea } from '../src/live.js'
 let running = 0
 export default async function handler(req, res) {
@@ -27,8 +28,11 @@ export default async function handler(req, res) {
   try {
     const result = q
       ? await findArea(q, controller.signal)
-      : await loadArea(coord.map(Number), controller.signal)
-    if (!q && result.nodes.length > 52000)
+      : await loadArea(coord.map(Number), controller.signal).catch((err) => {
+          if (controller.signal.aborted || err.message.startsWith('No connected')) throw err
+          return fallbackGraph(coord.map(Number), controller.signal)
+        })
+    if (!q && (result.nodes.length > 52000 || Buffer.byteLength(JSON.stringify(result)) > 4000000))
       return reply(422, { error: 'Too many streets. Choose another area.' })
     if (!q) res.setHeader('Cache-Control', 'public, max-age=900, s-maxage=86400')
     else res.setHeader('Cache-Control', 'private, max-age=300')
