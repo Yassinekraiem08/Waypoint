@@ -1,58 +1,72 @@
-# Map Pathfinding Visualizer
+# Waypoint
 
-[**Open the live map**](https://map-pathfinding-visualizer.vercel.app/) · [Try a comparison](#try-a-comparison) · [Run locally](#run-locally)
+[Open the map](https://map-pathfinding-visualizer.vercel.app/) · [Explore the benchmark](https://map-pathfinding-visualizer.vercel.app/#benchmarks) · [Run locally](#run-locally)
 
-Pick two points on a city map and watch a search unfold, street by street. The green lines show where the algorithm looked. The red line traces the route it found.
+How much of New York do you need to search to find a route across the East River? Waypoint lets you run eight algorithms on the same streets and see which intersections and bends each one explores.
 
-![A search from Manhattan to Brooklyn. Green streets fan out across Manhattan, while the red route crosses the East River.](public/metaimg.png)
+[![Waypoint showing a 3.03 km route from City Hall to Brooklyn Heights over the Brooklyn Bridge](public/waypoint.webp)](https://map-pathfinding-visualizer.vercel.app/)
 
-*New York City · Map tiles by [CARTO](https://carto.com/attributions), data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).*
+## Close the Brooklyn Bridge
 
-## Try a comparison
+1. Open the map and select **Close Brooklyn Bridge**. The shortest route in this example grows from **3.03 km to 4.50 km**.
+2. Watch A\* start over from City Hall while D\* Lite updates its previous search from the destination. Both find a detour across the Manhattan Bridge.
+3. Pause and move the slider. Each step represents one node expansion. Open **Details** for elapsed search time, peak frontier size and the share of the network explored.
 
-A river makes a useful test. The destination may be close in a straight line, but only a few streets lead to a bridge.
+<details>
+<summary>Watch the two searches side by side</summary>
 
-1. Open **Settings → Locations → New York** and stay in **2D Map** mode.
-2. Left-click a street in Lower Manhattan. Wait for the road network to load, then right-click a street in Brooklyn inside the circle.
-3. Press **Space** to run A\*. When it finishes, drag the playback slider to see which streets the search explored first.
-4. Keep both endpoints, switch **Settings → Algorithm** to **Greedy**, and run again. Watch how long each search follows the waterfront before turning toward a crossing.
+![A replay of A* and D* Lite finding a new route after the Brooklyn Bridge closes](docs/closure.gif)
 
-To see the same search against aerial imagery, choose **Map Style → Satellite**. Switch **View Mode → 3D Globe** to inspect the route as arcs. You can also change the search radius from 2 to 20 km, adjust the animation speed, or customize the colors.
+</details>
 
-## What changes between searches?
+Drag either marker, tap twice to pick a new route, or search for a street. **Compare** runs up to four algorithms together. The six included maps cover parts of New York, London, Paris, Tokyo, San Francisco and Tunis. Their street networks and backgrounds load directly from the app. Optional place searches use [Photon](https://photon.komoot.io/) and [Overpass](https://overpass-api.de/) for other areas.
 
-| Mode | How it picks the next street |
-| --- | --- |
-| [A\*](src/models/algorithms/AStar.js) | Combines distance traveled with estimated distance to the destination. |
-| [Greedy](src/models/algorithms/Greedy.js) | Favors the point closest to the destination, regardless of distance already traveled. |
-| [Bidirectional](src/models/algorithms/BidirectionalSearch.js) | Expands from both endpoints and looks for a meeting point. |
-| [Dijkstra](src/models/algorithms/Dijkstra.js) | The current implementation takes nodes in queue order. It illustrates an expanding search but does not guarantee a minimum-distance route on weighted roads. |
+## When is it worth keeping a previous search?
+
+I sampled **1,000 routes** on six street graphs containing 142,788 vertices and 157,769 edges. I ran all eight algorithms on each route and checked the results against [independent distance and hop-count calculations](scripts/benchmark-reference.mjs).
+
+- **A\*** expanded fewer nodes than Dijkstra on all 1,000 routes, with a median reduction of **81.1%**. Both matched the shortest distance every time.
+- **Breadth-first search** minimized the number of edges on every route. Only 40 of those routes also minimized distance.
+- **D\* Lite** updated a route faster than a fresh A\* search in **173 of 250** single-edge closure trials. Including the initial plan, it won **124 of 250**. For one disruption, the extra setup often canceled out the savings.
+
+The bridge demo closes every segment labeled Brooklyn Bridge. Each benchmark trial closes one randomly chosen segment on the original path. Both planners correctly identified the three cases where the closure cut off the destination.
+
+[See all eight algorithms, timings and limitations](benchmarks/README.md) · [Raw results](benchmarks/runs.json.gz) · [Summary](public/benchmark.json)
 
 ## How it works
 
-- **Road data.** The [map service](src/services/MapService.js) snaps clicks to nearby road nodes and requests OpenStreetMap ways from the [Overpass API](src/api.js). It connects consecutive nodes into an undirected graph in the browser.
-- **Search and playback.** Each [search step](src/models/PathfindingState.js) returns updated nodes. The [map component](src/components/Map.jsx) turns them into timestamped segments so you can replay the search without downloading the roads again.
-- **Rendering.** MapLibre and deck.gl draw the 2D map and animated paths. The [globe view](src/components/Globe.jsx) uses react-globe.gl to draw those same segments in 3D.
+- A [web worker](src/search.worker.js) runs the [search engine](src/engine/index.js). Weighted searches use an indexed minimum heap and great-circle distances in meters. [D\* Lite](src/engine/dstar.js) retains a reverse search tree between road edits.
+- React controls the map and timeline. [Canvas layers](src/cartography.js) separate the street map from the search trace. Playback uses the recorded expansion order. Changing playback speed leaves the measurements unchanged.
+- The browser reports local search time including trace capture. The benchmark runs under Node.js with tracing off. Neither timing includes animation.
 
-The graph uses coordinate distances and treats roads as two-way connections. It omits traffic, turn restrictions and travel times. The visualizer is designed for studying search behavior.
+The graphs treat roads as two-way connections. They omit one-way rules, turn restrictions, traffic and roads outside the study area. These are simulations and should never be used for navigation.
 
 ## Run locally
 
-Install Node.js and npm, then start the Vite development server.
+Use Node.js 24. The included maps need no API key or database.
 
-```bash
-git clone https://github.com/Yassinekraiem08/Map-pathfinding-visualizer.git
-cd Map-pathfinding-visualizer
+```sh
 npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. The map needs an internet connection for tiles and road data. If a dense area loads slowly, reduce the radius and try again.
+For the checks, run these commands from the repository root.
 
-Run `npm run build` to create the production bundle and `npm run preview` to serve it locally.
+```sh
+npm run lint
+npm test
+npm run verify
+npm run build
+npx playwright install chromium --only-shell
+npm run smoke
+```
+
+`npm run verify` replays the archived cases without replacing timings. `npm run benchmark` measures a fresh run and replaces the local result files.
 
 ## Credits
 
-I extended [Jan Pánek’s Pathfinding](https://github.com/honzaap/Pathfinding) with a [satellite basemap](public/satellite_style.json) and an interactive [3D globe](src/components/Globe.jsx). The graph search implementations come from the original project.
+This project began as an extension of [Jan Pánek’s Pathfinding](https://github.com/honzaap/Pathfinding). I rebuilt the routing engine, 2D map, comparison interface and benchmark for Waypoint. The [earlier version](https://github.com/Yassinekraiem08/Map-pathfinding-visualizer/tree/d10a51c29c95bed46142daf1fc54beef5b8468e9) includes the satellite view and 3D globe.
 
-[MIT license](LICENSE) · Satellite imagery from [Esri World Imagery](https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9) and its contributors.
+[MIT code license](LICENSE) · [Street graph sources](docs/data.md) · [Basemap sources](docs/maps.md)
+
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Basemaps use [OpenFreeMap](https://openfreemap.org/) and © [OpenMapTiles](https://openmaptiles.org/).

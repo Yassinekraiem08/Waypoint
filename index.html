@@ -1,26 +1,22 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Pathfinding</title>
-        <meta name="description" content="Pathfinding visualizer on a real map. Anywhere in the world.">
-        <meta name="keywords" content="pathfinding, visualizer, visualization, map pathfinding, a star visualizer, dijkstra visualizer, a star map visualizer">
-        <meta name="robots" content="all, follow">
-
-        <!-- Favicon -->
-        <link rel="icon" href="./favicon.ico">
-        <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-        <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
-        <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
-        <link rel="manifest" href="./site.webmanifest">
-        <meta name="msapplication-TileColor" content="#da532c">
-        <meta name="theme-color" content="#ffffff">
-
-
-    </head>
-    <body>
-        <div id="root"></div>
-        <script type="module" src="./src/main.jsx"></script>
-    </body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Waypoint · Pathfinding on city streets</title>
+    <meta
+      name="description"
+      content="Compare eight search algorithms on real street networks. Close a bridge, replay a search and measure the detour."
+    />
+    <meta property="og:image" content="https://map-pathfinding-visualizer.vercel.app/waypoint.webp" />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="preload" href="/data/nyc.json.gz" as="fetch" crossorigin />
+    <link rel="preload" href="/maps/nyc.json.gz" as="fetch" crossorigin />
+  </head>
+  <body style="margin: 0; background: #e8eef4">
+    <div id="root">
+      <noscript>Waypoint needs JavaScript to run its search algorithms locally.</noscript>
+    </div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>

@@ -1,0 +1,174 @@
+{
+  "seed": 20261218,
+  "routes": 1000,
+  "runs": 8000,
+  "cities": [
+    {
+      "id": "nyc",
+      "nodes": 23238,
+      "edges": 25416,
+      "component": 23238,
+      "routes": 167,
+      "sha256": "fc3127a85bc5e4dfc7b7d1f4d3b90d24dbc6ce55d13ede3ebb315b96650e3ff5"
+    },
+    {
+      "id": "london",
+      "nodes": 22363,
+      "edges": 23602,
+      "component": 22363,
+      "routes": 167,
+      "sha256": "aa21ddea441b89debc25e0850a1b92d02813c90d16483d9889ecc712038c6489"
+    },
+    {
+      "id": "paris",
+      "nodes": 25398,
+      "edges": 27818,
+      "component": 25398,
+      "routes": 167,
+      "sha256": "c766ebf39739d2e2f0d43a4284ceff5ef613aedc6bc7738bb256b221c6563c3b"
+    },
+    {
+      "id": "tokyo",
+      "nodes": 21418,
+      "edges": 24977,
+      "component": 21418,
+      "routes": 167,
+      "sha256": "3cf6989c0880fb932a5864441f60423d878a7ae3acaae00c3e2fa7774aa551ce"
+    },
+    {
+      "id": "sf",
+      "nodes": 22127,
+      "edges": 24174,
+      "component": 22127,
+      "routes": 166,
+      "sha256": "4af752b0ef879ec1689695bbc104d0f98aae8e3f2d88aee555d80451e2e5e401"
+    },
+    {
+      "id": "tunis",
+      "nodes": 28244,
+      "edges": 31782,
+      "component": 28244,
+      "routes": 166,
+      "sha256": "049ac1a0d730a3f1bf44ff532305aa439384b0ef1bcdceb1c51ce601d44a3263"
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "astar",
+      "runs": 1000,
+      "optimal": 1000,
+      "medianExpanded": 1939.5,
+      "medianMs": 1.037056,
+      "p95Ms": 4.759639,
+      "medianDistanceM": 3427.247038,
+      "medianFrontier": 97,
+      "medianStretch": 1
+    },
+    {
+      "id": "dijkstra",
+      "runs": 1000,
+      "optimal": 1000,
+      "medianExpanded": 12217,
+      "medianMs": 4.296981,
+      "p95Ms": 12.363966,
+      "medianDistanceM": 3427.247038,
+      "medianFrontier": 126,
+      "medianStretch": 1
+    },
+    {
+      "id": "bidirectional",
+      "runs": 1000,
+      "optimal": 1000,
+      "medianExpanded": 7719,
+      "medianMs": 3.140991,
+      "p95Ms": 8.718006,
+      "medianDistanceM": 3427.247038,
+      "medianFrontier": 171,
+      "medianStretch": 1
+    },
+    {
+      "id": "greedy",
+      "runs": 1000,
+      "optimal": 38,
+      "medianExpanded": 216.5,
+      "medianMs": 0.212763,
+      "p95Ms": 1.196031,
+      "medianDistanceM": 3889.088418,
+      "medianFrontier": 70,
+      "medianStretch": 1.128161
+    },
+    {
+      "id": "weighted",
+      "runs": 1000,
+      "optimal": 141,
+      "medianExpanded": 302.5,
+      "medianMs": 0.237553,
+      "p95Ms": 1.840849,
+      "medianDistanceM": 3542.669125,
+      "medianFrontier": 71,
+      "medianStretch": 1.027827
+    },
+    {
+      "id": "bfs",
+      "runs": 1000,
+      "optimal": 40,
+      "medianExpanded": 12059.5,
+      "medianMs": 1.466135,
+      "p95Ms": 5.747634,
+      "medianDistanceM": 3882.944737,
+      "medianFrontier": 158,
+      "medianStretch": 1.113535
+    },
+    {
+      "id": "dfs",
+      "runs": 1000,
+      "optimal": 1,
+      "medianExpanded": 11861,
+      "medianMs": 1.567035,
+      "p95Ms": 4.198682,
+      "medianDistanceM": 74917.081946,
+      "medianFrontier": 898,
+      "medianStretch": 19.438563
+    },
+    {
+      "id": "dstar",
+      "runs": 1000,
+      "optimal": 1000,
+      "medianExpanded": 2004.5,
+      "medianMs": 1.403625,
+      "p95Ms": 6.603511,
+      "medianDistanceM": 3427.247038,
+      "medianFrontier": 95.5,
+      "medianStretch": 1
+    }
+  ],
+  "astarVsDijkstra": {
+    "fewerExpansions": 1000,
+    "medianReduction": 0.811271
+  },
+  "closures": {
+    "cases": 250,
+    "reachable": 247,
+    "unreachable": 3,
+    "dstar": {
+      "medianExpanded": 877,
+      "medianMs": 0.777692,
+      "p95Ms": 5.524398,
+      "medianTotalMs": 2.895211
+    },
+    "astar": {
+      "medianExpanded": 2269,
+      "medianMs": 1.361349,
+      "p95Ms": 8.31772,
+      "medianTotalMs": 2.723438
+    },
+    "dstarFewerExpansions": 206,
+    "dstarFaster": 173,
+    "dstarFasterIncludingInitial": 124
+  },
+  "environment": {
+    "node": "v24.24.0",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "platform": "linux-x64"
+  }
+}

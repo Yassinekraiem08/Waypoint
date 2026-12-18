@@ -1,42 +1,37 @@
 {
-  "name": "pathfinding",
+  "name": "waypoint",
+  "version": "1.0.0",
   "private": true,
-  "version": "0.0.0",
   "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js",
+    "benchmark": "node scripts/benchmark.mjs",
+    "verify": "node scripts/benchmark.mjs --check",
+    "lint": "eslint src scripts tests",
+    "smoke": "node scripts/smoke.mjs"
   },
   "dependencies": {
-    "@deck.gl/carto": "^8.9.31",
-    "@deck.gl/core": "^8.9.31",
-    "@deck.gl/geo-layers": "^8.9.31",
-    "@deck.gl/layers": "^8.9.31",
-    "@emotion/react": "^11.11.1",
-    "@emotion/styled": "^11.11.0",
-    "@mui/icons-material": "^5.14.14",
-    "@mui/material": "^5.14.14",
-    "deck.gl": "^8.9.31",
-    "maplibre-gl": "^3.5.0",
-    "mui-color-input": "^2.0.1",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-globe.gl": "^2.35.0",
-    "react-map-gl": "^7.1.6",
-    "sass": "^1.69.3",
-    "three": "^0.180.0"
+    "@fontsource-variable/inter": "^5.2.8",
+    "fflate": "^0.8.2",
+    "lucide-react": "^0.577.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@types/react": "^18.2.15",
-    "@types/react-dom": "^18.2.7",
-    "@vitejs/plugin-react": "^4.0.3",
-    "eslint": "^8.45.0",
-    "eslint-plugin-jsdoc": "^46.8.2",
-    "eslint-plugin-react": "^7.32.2",
-    "eslint-plugin-react-hooks": "^4.6.0",
-    "eslint-plugin-react-refresh": "^0.4.3",
-    "vite": "^4.5.5"
+    "@eslint/js": "^9.39.5",
+    "@vitejs/plugin-react": "^5.2.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^16.5.0",
+    "playwright": "^1.57.0",
+    "prettier": "^3.10.3",
+    "vite": "^7.3.8"
   }
 }
