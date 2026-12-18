@@ -15,7 +15,7 @@ import {
   Construction,
 } from 'lucide-react'
 import { cities, algorithms, count, REPO, nearest, preset } from './catalog.js'
-import { findArea, loadArea } from './live.js'
+import { findArea, loadArea } from './mapClient.js'
 
 export function Dialog({ title, children, close, wide = false }) {
   const el = useRef()

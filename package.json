@@ -13,7 +13,7 @@
     "test": "node --test tests/*.test.js",
     "benchmark": "node scripts/benchmark.mjs",
     "verify": "node scripts/benchmark.mjs --check",
-    "lint": "eslint src scripts tests",
+    "lint": "eslint api src scripts tests vite.config.js",
     "smoke": "node scripts/smoke.mjs"
   },
   "dependencies": {

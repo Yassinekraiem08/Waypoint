@@ -123,7 +123,7 @@ try {
         assert.doesNotMatch(await page.locator('.stats').innerText(), /No route/)
       }
       // A service failure must leave the presets usable.
-      await page.route('https://photon.komoot.io/**', (r) => r.abort())
+      await page.route('**/api/map?**', (r) => r.abort())
       await page.locator('.city').click()
       await page.getByLabel('Search cities').fill('Beijing')
       await click('Search')

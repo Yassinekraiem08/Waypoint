@@ -22,6 +22,9 @@ async function request(url, signal, timeoutMs, body) {
     const response = await fetch(url, {
       signal: controller.signal,
       method: body ? 'POST' : 'GET',
+      headers: {
+        'User-Agent': 'Waypoint/1.0 (+https://github.com/Yassinekraiem08/Map-pathfinding-visualizer)',
+      },
       body,
       credentials: 'omit',
     })
